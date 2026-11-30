@@ -1,0 +1,15 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.venv/
+traces/
+out/
+*.env
+.env
+# USPTO v2 data lives on Zenodo; only its README and counts are tracked
+data/uspto_v2/*
+!data/uspto_v2/README.md
+!data/uspto_v2/counts.json
+!data/uspto_v2/LICENSE

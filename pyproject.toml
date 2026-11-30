@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-reaction-classifier"
+version = "0.1.0"
+description = "LLM agents that classify reactions into a hierarchical taxonomy, grow it, and write rules that check the labels"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Daniel Armstrong" }]
+keywords = ["chemistry", "reaction classification", "LLM", "SMIRKS", "rdkit"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Chemistry",
+]
+dependencies = [
+    "google-genai>=2.17,<4",
+    "pandas>=2.0",
+    "pyarrow>=10",
+    "rdkit>=2023.9",
+]
+
+[project.optional-dependencies]
+claude = ["anthropic>=1.11"]        # --model claude-*
+rxn-insight = ["rxn-insight>=0.1.3"]  # to name reactions with a generalize database
+test = ["pytest>=7"]
+free = ["drfp>=0.3.7", "torch>=2.0"]  # error flags in `arc name`
+# heresi (cohort keys and exact templates) is not on PyPI; see the README.
+
+[project.scripts]
+arc = "agentic_reaction_classifier.naming:cli"
+agentic-rxn-classify = "agentic_reaction_classifier.cli:main"
+agentic-rxn-consolidate = "agentic_reaction_classifier.consolidate:main"
+agentic-rxn-generalize = "agentic_reaction_classifier.generalize:main"
+agentic-rxn-order = "agentic_reaction_classifier.order:main"
+agentic-rxn-rules = "agentic_reaction_classifier.rules:main"
+agentic-rxn-confirm = "agentic_reaction_classifier.confirm:main"
+agentic-rxn-step-order = "agentic_reaction_classifier.step_order:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+agentic_reaction_classifier = ["prompts/*.md", "data/*.json", "data/*.jsonl", "data/*.pt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

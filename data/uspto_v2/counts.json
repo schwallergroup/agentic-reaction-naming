@@ -1,0 +1,20 @@
+{
+ "classified": 1081981,
+ "depth:2": 3477,
+ "depth:3": 30534,
+ "depth:4": 468011,
+ "depth:5": 451010,
+ "depth:6": 127767,
+ "depth:7": 1182,
+ "flag:mapping_or_record_error": 32044,
+ "flag:multi_step": 23106,
+ "flag:no_net_change": 1245,
+ "flag:none": 1082616,
+ "flag:not_derivable": 46156,
+ "flag:salt_or_protonation": 216,
+ "flagged": 102767,
+ "reactions": 1185383,
+ "reactions_with_an_unnamed_level": 7,
+ "records": 3245908,
+ "unlabelled": 635
+}
